@@ -3,4 +3,3 @@ flask
 scikit_learn
 gunicorn
 joblib
-python
