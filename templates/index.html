@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Time Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="card">
+        <h2>Delivery Estimator</h2>
+        <p class="subtitle">Enter order details to predict delivery time</p>
+
+        <form method="POST" action="/">
+            <div class="form-group">
+                <label for="distance_km">Distance (km)</label>
+                <input type="number" step="0.1" min="0" id="distance_km" name="distance_km" placeholder="e.g., 6.5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="items">Number of Items</label>
+                <input type="number" min="1" id="items" name="items" placeholder="e.g., 3" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rain">Weather Condition</label>
+                <select id="rain" name="rain" required>
+                    <option value="0">Clear / No Rain</option>
+                    <option value="1">Raining</option>
+                </select>
+            </div>
+
+            <button type="submit">Predict Delivery Time</button>
+        </form>
+
+        {% if time is not none %}
+        <div class="result-box">
+            <span>Estimated Delivery Time</span>
+            <strong>{{ time }} minutes</strong>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
