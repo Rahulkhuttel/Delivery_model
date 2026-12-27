@@ -1,5 +1,5 @@
 pandas
 flask
-scikit_learn
+scikit-learn
 gunicorn
 joblib
